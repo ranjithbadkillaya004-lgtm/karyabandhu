@@ -352,12 +352,13 @@ background:#FF8500;
 
 @media (max-width:1200px){
 
-    .main_container{
+    .main_container {
+        display: flex;
         flex-direction: column;
+        width: 100%;
         height: auto;
     }
-
-    /* Sidebar becomes navbar */
+    /* Sidebar becomes navbar
    .main_container2{
     position:relative;
     width:100%;
@@ -369,7 +370,7 @@ background:#FF8500;
 
     left:auto;
     top:auto;
-}
+} */
 
     .logo{
         width: auto;
@@ -389,12 +390,12 @@ background:#FF8500;
         display: none;
     }
 
-    .main_container3{
-        margin-left:0;
-    width:100%;
-    height:auto;
-    overflow:visible;
-    padding:20px;
+    .main_container3 {
+        margin-left: 0;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        padding: 20px;
     }
 
     .container2,
