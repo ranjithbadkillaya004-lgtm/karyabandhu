@@ -11,6 +11,7 @@
     border-bottom: 0.5px solid gray;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
+    
 }
 
 .Logo {
@@ -24,6 +25,14 @@
     gap: 20px;
     font-family: "Roboto", sans-serif;
     letter-spacing: 4%;
+    
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+html {
+    scroll-behavior: smooth;
 }
 
 .nav_menu:hover {
@@ -58,6 +67,34 @@
     letter-spacing: 4%;
 }
 
+.profile_link {
+    text-decoration: none;
+}
+
+.profile_btn {
+    width: 120px;
+    height: 45px;
+    border: none;
+    border-radius: 10px;
+    background: #0071BC;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile_btn:hover {
+    opacity: 0.9;
+}
+.profile_icon {
+  font-size: 22px;
+}
 /* header section */
 
 
@@ -249,11 +286,19 @@ font-family: "Roboto", sans-serif;
     border-radius: 10px;
     background-color:#0071bc8e;
     margin-left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .hero_icon:hover {
-    background-color:#eb6a1499;
+    background-color:#ff6600c8;
 }
+.heroicons{
+    width: 24px;
+    height: 24px;
+}
+
 
 .Sub_heading1 {
 font-family: "Roboto", sans-serif;
@@ -266,7 +311,7 @@ font-family: "Roboto", sans-serif;
     font-family: "Roboto", sans-serif;
     font-size: 14px;
     margin-left: 10px;
-    font-weight: lighter;
+    font-weight:normal;
 }
 
 
@@ -395,6 +440,7 @@ font-family: "Roboto", sans-serif;
     width:20%;
     height: 30vh;
     font-family: "Roboto", sans-serif;
+    line-height: 30px;
 }
 .footer_logo{
     width: 40%;
@@ -417,9 +463,15 @@ font-family: "Roboto", sans-serif;
     font-size: 14px;
     line-height: 25px;
     letter-spacing: 4%;
-    font-weight:lighter;
+    font-weight:normal;
+    line-height: 30px;
 }
 .footer_headings{
     font-weight: bold;
     color: #0071BC;
+}
+
+.footer_content1,.footer_content2{
+
+    font-weight: normal;
 }
