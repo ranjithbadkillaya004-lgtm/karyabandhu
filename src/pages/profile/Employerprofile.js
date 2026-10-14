@@ -1,101 +1,135 @@
 import React, { useState } from "react";
 import "./employerprofile.css";
 import { Link } from "react-router-dom";
+import { FaBuilding } from "react-icons/fa";
+import { useAuth } from "../../context/AuthContext";
 
 function EmployerProfile() {
+  const { currentUser, updateProfile } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
+  const [showToast, setShowToast] = useState(false);
 
-  const [name, setName] = useState("Ravi Kumar");
-  const [phone, setPhone] = useState("9876543210");
-  const [email, setEmail] = useState("ravi@gmail.com");
-  const [location, setLocation] = useState("HSR Layout, Bangalore");
+  const [formData, setFormData] = useState({
+    name: currentUser?.name || "Ravi Kumar",
+    company: currentUser?.company || "Ravi Constructions",
+    phone: currentUser?.phone || "9876543210",
+    email: currentUser?.email || "ravi@gmail.com",
+    location: currentUser?.location || "HSR Layout, Bangalore"
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSave = () => {
+    updateProfile(formData);
+    setIsEditing(false);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
 
   return (
     <div className="profile_container">
-         <div className="profile_header">
-    <Link to="/employerdashboard" className="back_link">
-      ← Back to Dashboard
-    </Link>
-  </div>
+      <div className="profile_header">
+        <Link to="/employerdashboard" className="back_link">
+          ← Back to Dashboard
+        </Link>
+        <h1>Employer Profile</h1>
+        <p>Manage your company details and hiring credentials.</p>
+      </div>
 
-      <h1>My Profile</h1>
-      <p>Manage your personal information.</p>
+      {showToast && (
+        <div className="save_success_toast">
+          ✓ Profile updated and saved successfully!
+        </div>
+      )}
 
       <div className="profile_card">
-        <div className="profile_image"></div>
+        <div className="profile_image_wrapper">
+          <FaBuilding size={48} style={{ color: "var(--primary-color, #0071BC)" }} />
+        </div>
 
         <div className="profile_details">
-          <h2>{name}</h2>
-          <p> Verified Employer</p>
-          <p>{location}</p>
-          <p> {phone}</p>
+          <h2>{formData.name}</h2>
+          <span className="verified_badge">✓ Verified Employer</span>
+          <p>{formData.company}</p>
+          <p>{formData.location}</p>
         </div>
 
         <button
           className="edit_btn"
-          onClick={() => {
-            if (isEditing) {
-              alert("Profile Updated Successfully");
-            }
-            setIsEditing(!isEditing);
-          }}
+          onClick={() => (isEditing ? handleSave() : setIsEditing(true))}
         >
           {isEditing ? "Save Changes" : "Edit Profile"}
         </button>
       </div>
 
       <div className="info_card">
-        <h3>Personal Information</h3>
+        <h3>Company & Contact Information</h3>
 
         <div className="info_row">
-          <span>Full Name</span>
-
+          <span>Contact Person Name</span>
           {isEditing ? (
             <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
             />
           ) : (
-            <span>{name}</span>
+            <p>{formData.name}</p>
           )}
         </div>
 
         <div className="info_row">
-          <span>Email</span>
-
+          <span>Company / Business Name</span>
           {isEditing ? (
             <input
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              name="company"
+              value={formData.company}
+              onChange={handleChange}
             />
           ) : (
-            <span>{email}</span>
+            <p>{formData.company}</p>
           )}
         </div>
 
         <div className="info_row">
           <span>Phone Number</span>
-
           {isEditing ? (
             <input
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
             />
           ) : (
-            <span>{phone}</span>
+            <p>{formData.phone}</p>
           )}
         </div>
 
         <div className="info_row">
-          <span>Location</span>
-
+          <span>Email Address</span>
           {isEditing ? (
             <input
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
             />
           ) : (
-            <span>{location}</span>
+            <p>{formData.email}</p>
+          )}
+        </div>
+
+        <div className="info_row">
+          <span>Office / Operating Location</span>
+          {isEditing ? (
+            <input
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+            />
+          ) : (
+            <p>{formData.location}</p>
           )}
         </div>
       </div>

@@ -1,85 +1,126 @@
-// import React, { useState } from 'react'
-import './login.css'
+import React, { useState } from 'react';
+import './login.css';
 import { FcGoogle } from "react-icons/fc";
-import { FaApple } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { Link } from "react-router-dom";
-import { useNavigate} from 'react-router-dom'
-import { useState } from 'react';
+import { FaApple, FaFacebook } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from '../../context/AuthContext';
 
+function Login({ onLogin }) {
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [role, setRole] = useState("worker");
+  const [error, setError] = useState("");
 
-function Login({ changepage }) {
-  const navigate = useNavigate()
-  const [phoneNumber, setPhoneNumber] =useState("")
-  // const [value,setvalue]=useState('')
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
 
-//   function loginvalue(e) {
+    const cleanPhone = phoneNumber.trim();
 
-//   e.preventDefault()
+    if (!cleanPhone) {
+      setError("Please enter your phone number");
+      return;
+    }
 
-//   localStorage.setItem("loginToken", "true")
+    if (cleanPhone.length !== 10 || !/^\d+$/.test(cleanPhone)) {
+      setError("Please enter a valid 10-digit mobile number");
+      return;
+    }
 
-//   navigate("/dashboard")
-// }
+    const assignedRole = login(cleanPhone, role);
 
+    if (onLogin) {
+      onLogin(assignedRole);
+    }
 
-function loginvalue(e) {
-  e.preventDefault();
-
-  localStorage.setItem("loginToken", "true");
-
-  if (phoneNumber === "9535062385") {
-    navigate("/Workerdashboards");
-  } else {
-    navigate("/Employerdashboard");
-  }
-}
+    // Navigate back to the home page after login as requested
+    navigate("/");
+  };
 
   return (
     <div className='main'>
-
       <div className='main2'>
         <div className='loginpage'>
           <div className='welcomemsg'>
             <h2>Login</h2>
             <div className='welcome-msg-content'>
               <h1>Welcome Back!</h1>
-              <p>simplify your workflow and <br></br>
-                boost your productivity with <span className='appname'>Karybandhu</span></p>
-              <br></br>
+              <p>
+                Simplify your workflow and boost your productivity with{" "}
+                <span className='appname'>Karyabandhu</span>
+              </p>
+            </div>
+          </div>
+
+          <form className='details' onSubmit={handleSubmit}>
+            <div className='form_group'>
+              <label>Select Role</label>
+              <div className='role_selector'>
+                <button
+                  type="button"
+                  className={`role_tab ${role === 'worker' ? 'active' : ''}`}
+                  onClick={() => setRole('worker')}
+                >
+                  Worker / Labour
+                </button>
+                <button
+                  type="button"
+                  className={`role_tab ${role === 'employer' ? 'active' : ''}`}
+                  onClick={() => setRole('employer')}
+                >
+                  Employer
+                </button>
+              </div>
             </div>
 
-          </div>
+            <div className='form_group'>
+              <label htmlFor="phoneNumber">Phone Number</label>
+              <input
+                id="phoneNumber"
+                className='phoneNumber'
+                type='tel'
+                placeholder='Enter 10-digit mobile number'
+                maxLength={10}
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+              />
+            </div>
 
+            {error && <p className='error_message'>{error}</p>}
 
-          <div className='details'>
-            <p>Phone number</p>
-             <input className='phoneNumber'  type='text' placeholder='Enter mobile number' maxLength={10} minLength={10}  value={phoneNumber}
-  onChange={(e) => setPhoneNumber(e.target.value)} /> 
-            <button onClick={loginvalue}>Continue</button>
-          </div>
+            <button type="submit" className='login_submit_btn'>
+              Continue
+            </button>
+          </form>
+
           <div className='otheroption'>
-            <div className='hr'><p className='or'><hr /></p></div>
+            <div className='divider'>
+              <span>Or continue with</span>
+            </div>
+
             <div className='login_icons'>
-              <FcGoogle />
-              <FaApple className="apple" />
-              <FaFacebook className="facebook" /> 
-            </div >
-            <p className='register'>Not a Member? <span className='registeration'> <Link to="/signup">Register Now</Link> </span></p>
+              <FcGoogle title="Google login" />
+              <FaApple className="apple" title="Apple login" />
+              <FaFacebook className="facebook" title="Facebook login" />
+            </div>
+
+            <p className='register'>
+              Not a Member?{" "}
+              <span className='registeration'>
+                <Link to="/signup">Register Now</Link>
+              </span>
+            </p>
           </div>
-
-
         </div>
-
-
       </div>
+
       <div className='login_image'>
-        <img src="/login_signup_images/loginimage.png" alt="Login" />
+        <img src="/login_signup_images/loginimage.png" alt="Karyabandhu Login" />
       </div>
-
     </div>
-  )
+  );
 }
 
-export default Login
+export default Login;

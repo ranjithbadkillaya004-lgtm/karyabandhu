@@ -1,221 +1,237 @@
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import "./postjob.css";
 
 function PostJob() {
-
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  const [title, setTitle] = useState("");
-  const [location, setLocation] = useState("");
-  const [salary, setSalary] = useState("");
-  const [workType, setWorkType] = useState("Full Day");
-  const [experience, setExperience] = useState("");
-  const [description, setDescription] = useState("");
+  const [formData, setFormData] = useState({
+    title: "",
+    location: "",
+    salary: "",
+    workType: "Full Day",
+    experience: "",
+    description: "",
+    jobDate: "",
+    entryTime: "09:00",
+    exitTime: "18:00"
+  });
 
-  const [jobDate, setJobDate] = useState("");
-  const [entryTime, setEntryTime] = useState("");
-  const [exitTime, setExitTime] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-
     if (!id) return;
 
-    const jobs =
-      JSON.parse(localStorage.getItem("jobs")) || [];
+    try {
+      const jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+      const job = jobs.find((j) => String(j.id) === String(id));
 
-    const job = jobs.find(
-      (j) => j.id === Number(id)
-    );
-
-    if (job) {
-
-      setTitle(job.title);
-      setLocation(job.location);
-      setSalary(job.salary);
-      setWorkType(job.workType);
-      setExperience(job.experience);
-      setDescription(job.description);
-
-      setJobDate(job.jobDate || "");
-      setEntryTime(job.entryTime || "");
-      setExitTime(job.exitTime || "");
+      if (job) {
+        setFormData({
+          title: job.title || "",
+          location: job.location || "",
+          salary: job.salary || "",
+          workType: job.workType || "Full Day",
+          experience: job.experience || "",
+          description: job.description || "",
+          jobDate: job.jobDate || "",
+          entryTime: job.entryTime || "09:00",
+          exitTime: job.exitTime || "18:00"
+        });
+      }
+    } catch (e) {
+      console.error(e);
     }
-
   }, [id]);
 
-  const handlePostJob = () => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-    const jobs =
-      JSON.parse(localStorage.getItem("jobs")) || [];
+  const handlePostJob = (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!formData.title.trim()) {
+      setError("Please specify a Job Title");
+      return;
+    }
+
+    if (!formData.location.trim()) {
+      setError("Please specify the job Location / Address");
+      return;
+    }
+
+    if (!formData.salary.trim()) {
+      setError("Please specify the wage or salary");
+      return;
+    }
+
+    let jobs = [];
+    try {
+      jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+    } catch (err) {
+      jobs = [];
+    }
 
     if (id) {
-
       const updatedJobs = jobs.map((job) =>
-        job.id === Number(id)
+        String(job.id) === String(id)
           ? {
               ...job,
-              title,
-              location,
-              salary,
-              workType,
-              experience,
-              description,
-              jobDate,
-              entryTime,
-              exitTime
+              ...formData
             }
           : job
       );
 
-      localStorage.setItem(
-        "jobs",
-        JSON.stringify(updatedJobs)
-      );
-
-      alert("Job Updated Successfully");
-
+      localStorage.setItem("jobs", JSON.stringify(updatedJobs));
     } else {
-
       const newJob = {
         id: Date.now(),
-        title,
-        location,
-        salary,
-        workType,
-        experience,
-        description,
-        jobDate,
-        entryTime,
-        exitTime,
+        ...formData,
         applications: 0
       };
 
-      jobs.push(newJob);
-
-      localStorage.setItem(
-        "jobs",
-        JSON.stringify(jobs)
-      );
-
-      alert("Job Posted Successfully");
+      const updatedJobs = [newJob, ...jobs];
+      localStorage.setItem("jobs", JSON.stringify(updatedJobs));
     }
 
-    setTitle("");
-    setLocation("");
-    setSalary("");
-    setWorkType("Full Day");
-    setExperience("");
-    setDescription("");
-    setJobDate("");
-    setEntryTime("");
-    setExitTime("");
+    navigate("/employerdashboard");
   };
 
   return (
     <div className="postjob_container">
-
-      <Link
-        to="/Employerdashboard"
-        className="back_btn"
-      >
-        ← Back To Dashboard
-      </Link>
-
-      <h1>
-        {id ? "Edit Job" : "Post a New Job"}
-      </h1>
-
-      <p>
-        Find the right worker for your work.
-      </p>
-
-      <div className="job_form">
-
-        <input
-          type="text"
-          placeholder="Job Title"
-          value={title}
-          onChange={(e) =>
-            setTitle(e.target.value)
-          }
-        />
-
-        <input
-          type="text"
-          placeholder="Location"
-          value={location}
-          onChange={(e) =>
-            setLocation(e.target.value)
-          }
-        />
-
-        <input
-          type="text"
-          placeholder="Salary"
-          value={salary}
-          onChange={(e) =>
-            setSalary(e.target.value)
-          }
-        />
-
-        <select
-          value={workType}
-          onChange={(e) =>
-            setWorkType(e.target.value)
-          }
-        >
-          <option>Full Day</option>
-          <option>Half Day</option>
-        </select>
-
-        <input
-          type="text"
-          placeholder="Experience Required"
-          value={experience}
-          onChange={(e) =>
-            setExperience(e.target.value)
-          }
-        />
-
-        <input
-          type="date"
-          value={jobDate}
-          onChange={(e) =>
-            setJobDate(e.target.value)
-          }
-        />
-
-        <input
-          type="time"
-          value={entryTime}
-          onChange={(e) =>
-            setEntryTime(e.target.value)
-          }
-        />
-
-        <input
-          type="time"
-          value={exitTime}
-          onChange={(e) =>
-            setExitTime(e.target.value)
-          }
-        />
-
-        <textarea
-          placeholder="Job Description"
-          value={description}
-          onChange={(e) =>
-            setDescription(e.target.value)
-          }
-        />
-
-        <button onClick={handlePostJob}>
-          {id ? "Save Changes" : "Post Job"}
-        </button>
-
+      <div className="postjob_header">
+        <Link to="/employerdashboard" className="back_btn">
+          ← Back To Dashboard
+        </Link>
+        <h1>{id ? "Edit Job Posting" : "Post a New Job"}</h1>
+        <p>Find trusted local workers for your construction, maintenance, or repair projects.</p>
       </div>
 
+      <div className="job_form_card">
+        {error && <div className="postjob_error">{error}</div>}
+
+        <form className="job_form" onSubmit={handlePostJob}>
+          <div className="form_field">
+            <label htmlFor="title">Job Title / Required Trade *</label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="e.g. Senior Electrician, Masonry Work, Painter"
+              value={formData.title}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form_row">
+            <div className="form_field">
+              <label htmlFor="location">Work Location *</label>
+              <input
+                id="location"
+                name="location"
+                type="text"
+                placeholder="e.g. HSR Layout, Sector 2, Bangalore"
+                value={formData.location}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form_field">
+              <label htmlFor="salary">Daily Wage / Salary (₹) *</label>
+              <input
+                id="salary"
+                name="salary"
+                type="text"
+                placeholder="e.g. 1,000/day or 5,000 project"
+                value={formData.salary}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="form_row">
+            <div className="form_field">
+              <label htmlFor="workType">Work Duration / Shift</label>
+              <select
+                id="workType"
+                name="workType"
+                value={formData.workType}
+                onChange={handleChange}
+              >
+                <option value="Full Day">Full Day (8 hrs)</option>
+                <option value="Half Day">Half Day (4 hrs)</option>
+                <option value="Project Based">Project Based</option>
+              </select>
+            </div>
+
+            <div className="form_field">
+              <label htmlFor="experience">Experience Preferred</label>
+              <input
+                id="experience"
+                name="experience"
+                type="text"
+                placeholder="e.g. 2+ Years"
+                value={formData.experience}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="form_row">
+            <div className="form_field">
+              <label htmlFor="jobDate">Date of Work</label>
+              <input
+                id="jobDate"
+                name="jobDate"
+                type="date"
+                value={formData.jobDate}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form_field">
+              <label htmlFor="entryTime">Start Time</label>
+              <input
+                id="entryTime"
+                name="entryTime"
+                type="time"
+                value={formData.entryTime}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form_field">
+              <label htmlFor="exitTime">End Time</label>
+              <input
+                id="exitTime"
+                name="exitTime"
+                type="time"
+                value={formData.exitTime}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="form_field">
+            <label htmlFor="description">Job Description & Scope</label>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Describe tasks, tools needed, and specific site guidelines..."
+              value={formData.description}
+              onChange={handleChange}
+            />
+          </div>
+
+          <button type="submit" className="job_submit_btn">
+            {id ? "Save Changes" : "Post Job Opening"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

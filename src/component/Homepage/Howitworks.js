@@ -3,7 +3,7 @@ import './home.css'
 
 function Howitworks() {
     return (
-        <div className='How_itworks_container'>
+        <div className='How_itworks_container' id='how-it-works'>
             <div className='description_box5'>
                 <p>How KaryaBandhu Works</p>
             </div>
@@ -17,7 +17,7 @@ function Howitworks() {
                     </div>
                 </div>
                 <div className='description_card'>
-                    <div className='serial_no'><p>1</p></div>
+                    <div className='serial_no'><p>2</p></div>
                     <div className='sub_heading2'> <p>Find/Post Jobs</p></div>
                     <div className='sub_text2'><p>Workers can browse nearby verified jobs, <br></br>
                         while employers can post job requirements <br></br>

@@ -1,50 +1,106 @@
-.help_container{
-    width:95%;
-    margin:auto;
-    padding:20px;
-    display:flex;
-    flex-direction:column;
-    gap:15px;
+.help_container {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: var(--font-main, sans-serif);
 }
 
-.help_container h1{
-    text-align:center;
-    margin-bottom:10px;
+.help_header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
 }
 
-.help_card{
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+.help_back_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color, #0071BC);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    width: fit-content;
 }
 
-.help_card h2{
-    margin-bottom:10px;
+.help_header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1E293B;
 }
 
-.help_card p{
-    line-height:1.6;
+.help_header p {
+    color: #64748B;
+    font-size: 15px;
 }
 
-.help_card ul{
-    padding-left:20px;
-    line-height:1.8;
+.help_tabs {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
 }
 
-.help_card h4{
-    margin-top:10px;
-    margin-bottom:5px;
+.help_tab {
+    padding: 8px 18px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-@media(max-width:768px){
+.help_tab.active {
+    background: var(--primary-color, #0071BC);
+    color: white;
+}
 
-    .help_container{
-        width:100%;
-        padding:15px;
-    }
+.help_card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
 
-    .help_card{
-        padding:15px;
-    }
+.help_card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 12px;
+}
+
+.help_card p {
+    color: #475569;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.help_card ul, .help_card ol {
+    padding-left: 20px;
+    line-height: 1.8;
+    color: #475569;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.help_card li {
+    margin-bottom: 6px;
+}
+
+.help_card h4 {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: var(--primary-color, #0071BC);
+    font-weight: 700;
 }

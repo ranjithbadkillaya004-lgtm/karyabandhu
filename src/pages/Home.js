@@ -5,10 +5,15 @@ import Herosection from '../component/Homepage/Herosection'
 import Howitworks from '../component/Homepage/Howitworks'
 import Footer from '../component/Homepage/Footer'
 
-function Home() {
+function Home({ isLoggedIn, onLogout,userRole  }) {
   return (
     <div>
-      <Navbar/>
+      
+      <Navbar
+        isLoggedIn={isLoggedIn}
+        userRole={userRole}
+        onLogout={onLogout}
+      />
       <Header/>
       <Herosection/>
       <Howitworks/>

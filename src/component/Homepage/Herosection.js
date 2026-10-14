@@ -1,8 +1,14 @@
 import React from 'react'
+import { MdWork } from "react-icons/md";
+import { IoMdPeople } from "react-icons/io";
+import { HiBellAlert } from "react-icons/hi2";
+import { AiFillSafetyCertificate } from "react-icons/ai";
+
+
 
 function Herosection() {
   return (
-    <div className='hero_container'>
+    <div className='hero_container' id='about'>
         <div className='hero_box3'>
             <div className='sub_heading'>
                 <p>Ecosystem of Reliability</p>
@@ -14,7 +20,7 @@ function Herosection() {
         </div>
         <div className='hero_box4'>
             <div className='hero_card'>
-                <div className='hero_icon'></div>
+                <div className='hero_icon'><MdWork className='heroicons' /></div>
                 <div className='Sub_heading1'>Find Jobs Easily</div>
                 <div className='sub_text1'>
                     Advanced filters and <br></br> 
@@ -25,7 +31,7 @@ function Herosection() {
                 </div>
             </div>
             <div className='hero_card'>
-                <div className='hero_icon'></div>
+                <div className='hero_icon'><IoMdPeople className='heroicons' /></div>
                 <div className='Sub_heading1'>Verified Employers</div>
                 <div className='sub_text1'>
                     We vet every employer <br></br> 
@@ -36,7 +42,7 @@ function Herosection() {
                 </div>
             </div>
             <div className='hero_card'>
-                <div className='hero_icon'></div>
+                <div className='hero_icon'><HiBellAlert className='heroicons' /></div>
                 <div className='Sub_heading1'>Instant Alerts</div>
                 <div className='sub_text1'>
                     Never miss an <br></br> 
@@ -47,7 +53,7 @@ function Herosection() {
                 </div>
             </div>
             <div className='hero_card'>
-                <div className='hero_icon'></div>
+                <div className='hero_icon'><AiFillSafetyCertificate className='heroicons' /></div>
                 <div className='Sub_heading1'>Safety First</div>
                 <div className='sub_text1'>
                     Integrated insurance <br></br> 
@@ -57,7 +63,7 @@ function Herosection() {
                 </div>
             </div>
         </div>
-      
+       
     </div>
   )
 }
